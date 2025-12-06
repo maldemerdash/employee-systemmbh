@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الصفحة الرئيسية - نظام إدارة الموظفين</title>
+
+    <!-- خط المراعي -->
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- أيقونات فيكتورية (Font Awesome) -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          referrerpolicy="no-referrer">
+
+    <!-- ملف الستايل العام -->
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+
+        <div class="topbar-right">
+            <h1 class="system-title">نظام إدارة الموظفين</h1>
+            <span class="system-subtitle">الصفحة الرئيسية</span>
+        </div>
+
+        <div class="topbar-left">
+            <div class="user-info">
+                <!-- سيتم تغيير هذه القيم من auth.js حسب المستخدم الذي سجّل الدخول -->
+                <span class="user-name">محمد</span>
+                <span class="user-role">مدير النظام</span>
+            </div>
+
+            <div class="user-avatar"><span>م</span></div>
+
+            <a href="login.html" class="top-logout" title="تسجيل الخروج">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+        </div>
+
+    </header>
+
+    <!-- المنطقة الأساسية -->
+    <div class="main">
+
+        <!-- القائمة الجانبية (ثابتة في كل الصفحات) -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="sidebar-brand">القائمة الرئيسية</span>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <!-- الصفحة الرئيسية -->
+                <a href="home.html" class="menu-item active">
+                    <span class="menu-icon"><i class="fa-solid fa-house"></i></span>
+                    <span class="menu-text">الصفحة الرئيسية</span>
+                </a>
+
+                <!-- الموظفون -->
+                <div class="menu-group has-children">
+                    <div class="menu-item menu-parent">
+                        <span class="menu-icon"><i class="fa-solid fa-users"></i></span>
+                        <span class="menu-text">الموظفون</span>
+                        <span class="menu-arrow"><i class="fa-solid fa-angle-left"></i></span>
+                    </div>
+                    <div class="submenu">
+                        <a href="employee-add.html" class="submenu-item">إضافة موظف جديد</a>
+                        <a href="employees.html" class="submenu-item">قائمة الموظفين</a>
+                        <a href="#" class="submenu-item">إجازات الموظفين</a>
+                        <a href="#" class="submenu-item">عهدة الموظفين</a>
+                    </div>
+                </div>
+
+                <!-- الحضور والانصراف -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-regular fa-clock"></i></span>
+                    <span class="menu-text">الحضور والانصراف</span>
+                </a>
+
+                <!-- الرواتب -->
+                <div class="menu-group has-children">
+                    <div class="menu-item menu-parent">
+                        <span class="menu-icon"><i class="fa-solid fa-money-check-dollar"></i></span>
+                        <span class="menu-text">الرواتب</span>
+                        <span class="menu-arrow"><i class="fa-solid fa-angle-left"></i></span>
+                    </div>
+                    <div class="submenu">
+                        <a href="#" class="submenu-item">مسير الرواتب</a>
+                        <a href="#" class="submenu-item">تحديث رواتب الموظفين</a>
+                        <a href="#" class="submenu-item">اعتماد الرواتب</a>
+                        <a href="#" class="submenu-item">سجل الرواتب</a>
+                    </div>
+                </div>
+
+                <!-- التقارير -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-chart-column"></i></span>
+                    <span class="menu-text">التقارير</span>
+                </a>
+
+                <!-- لوحة التحكم -->
+                <!-- هنا التعديل المهم: الرابط أصبح dashboard.html بدل # -->
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-sliders"></i></span>
+                    <span class="menu-text">لوحة التحكم</span>
+                </a>
+
+                <!-- الإعدادات -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-gear"></i></span>
+                    <span class="menu-text">الإعدادات</span>
+                </a>
+
+            </nav>
+        </aside>
+
+        <!-- منطقة المحتوى -->
+        <main class="content">
+
+            <!-- الإحصائيات -->
+            <section class="cards-row">
+                <div class="stat-card">
+                    <div class="stat-label">إجمالي الموظفين</div>
+                    <div class="stat-value">120</div>
+                    <div class="stat-note">موظف مسجل في النظام</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">الحضور اليوم</div>
+                    <div class="stat-value">95</div>
+                    <div class="stat-note">عدد الموظفين الحاضرين اليوم</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">إجازات حالية</div>
+                    <div class="stat-value">8</div>
+                    <div class="stat-note">طلبات إجازة فعّالة</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">متأخرون اليوم</div>
+                    <div class="stat-value">6</div>
+                    <div class="stat-note">موظفين تأخروا عن الدوام</div>
+                </div>
+            </section>
+
+            <!-- العمودان -->
+            <section class="grid-two">
+
+                <div class="panel">
+                    <div class="panel-header"><h2>آخر عمليات النظام</h2></div>
+                    <div class="panel-body">
+                        <ul class="activity-list">
+                            <li>
+                                <span class="activity-title">إضافة موظف جديد</span>
+                                <span class="activity-meta">قبل 10 دقائق - بواسطة: مسئول الموارد البشرية</span>
+                            </li>
+                            <li>
+                                <span class="activity-title">تحديث بيانات موظف</span>
+                                <span class="activity-meta">قبل 30 دقيقة - بواسطة: مدير النظام</span>
+                            </li>
+                            <li>
+                                <span class="activity-title">اعتماد طلب إجازة</span>
+                                <span class="activity-meta">اليوم - بواسطة: مدير القسم</span>
+                            </li>
+                            <li>
+                                <span class="activity-title">توليد تقرير الحضور الشهري</span>
+                                <span class="activity-meta">أمس - بواسطة: الموارد البشرية</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header"><h2>ملاحظات وتذكيرات</h2></div>
+                    <div class="panel-body">
+                        <ul class="notes-list">
+                            <li>تذكير: مراجعة سجلات الحضور لشهر ديسمبر.</li>
+                            <li>تنبيه: يوجد موظفون لم يتم تحديد رواتبهم بعد.</li>
+                            <li>ملاحظة: يتم حفظ جميع التعديلات في قاعدة البيانات مباشرة.</li>
+                            <li>يمكن تخصيص هذه الملاحظات لاحقاً من شاشة الإعدادات.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- تفعيل التحقق من تسجيل الدخول وربط اسم المستخدم في الشريط العلوي -->
+<script src="assets/js/auth.js"></script>
+
+</body>
+</html>

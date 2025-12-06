@@ -1,0 +1,217 @@
+
+  /* إعداد عام */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Almarai", sans-serif;   /* ← خط المراعي */
+}
+
+body {
+    direction: rtl;
+}
+
+/* خلفية الصفحة */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg,
+        #ffffff 0%,
+        #f5fdfd 25%,
+        #c8f0f0 55%,
+        #7fd4d7 100%
+    );
+}
+
+/* المستطيل في الوسط – عرضه 50% */
+.login-card {
+    width: 50%;
+    max-width: 900px;
+    min-width: 350px;
+    background-color: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+
+    direction: rtl; /* لكي يكون الشعار في اليمين */
+}
+
+/* الشعار – 30% يمين مع فاصل طولي */
+.login-logo {
+    flex: 0 0 30%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 28px;
+    border-left: 1px solid #e1eded;  /* الفاصل الطولي */
+}
+
+/* تكبير الشعار أكثر */
+.login-logo img {
+    max-width: 100%;
+    max-height: 320px;   /* مكبّرة أكثر */
+    object-fit: contain;
+}
+
+/* النموذج – 70% يسار */
+.login-form {
+    flex: 0 0 70%;
+    padding: 32px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    direction: rtl;
+    text-align: right;
+}
+
+/* العنوان والجملة التوضيحية في وسط النموذج */
+.login-title,
+.login-subtitle {
+    text-align: center;
+    width: 100%;
+}
+
+.login-title {
+    font-size: 26px;
+    margin-bottom: 6px;
+    color: #115c63;
+}
+
+.login-subtitle {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* الحقول كما كانت سابقاً – عرض 60% وفي الوسط */
+.form-wrap {
+    width: 60%;
+    min-width: 240px;
+    margin: 0 auto;
+}
+
+/* الحقول */
+.form-group {
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: #444;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #d4e5e6;
+    font-size: 13px;
+    background-color: #f9fcfc;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #0c8a88;
+    box-shadow: 0 0 0 3px rgba(12, 138, 136, 0.18);
+    background-color: #ffffff;
+}
+
+/* زر الدخول – نصف حجم الحقول وفي الوسط */
+.login-btn {
+    width: 50%;               /* نصف عرض form-wrap */
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background-color: #0b7d75;
+    color: #ffffff;
+
+    margin-top: 14px;
+    margin-left: auto;
+    margin-right: auto;       /* توسيط الزر */
+    display: block;
+
+    transition: transform 0.1s ease, 
+                box-shadow 0.15s ease, 
+                background-color 0.15s ease;
+}
+
+.login-btn:hover {
+    background-color: #096760;
+    box-shadow: 0 10px 25px rgba(9, 103, 96, 0.35);
+    transform: translateY(-1px);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* الملاحظات أسفل النموذج */
+.login-footnote {
+    margin-top: 18px;
+    font-size: 11px;
+    color: #666;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.login-note-right {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.login-note-left {
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* موبايل */
+@media (max-width: 768px) {
+    .login-card {
+        width: 90%;
+        flex-direction: column-reverse;
+    }
+
+    .login-logo {
+        border-left: none;
+        border-top: 1px solid #e1eded;
+        padding: 20px;
+    }
+
+    .login-form {
+        padding: 24px 20px 28px;
+    }
+
+    .login-title {
+        font-size: 22px;
+    }
+
+    .form-wrap {
+        width: 80%;
+    }
+
+    .login-btn {
+        width: 60%; /* أكبر قليلاً لتسهيل الاستخدام */
+    }
+
+    .login-footnote {
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 10px;
+    }
+}

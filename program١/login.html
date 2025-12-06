@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الدخول - نظام إدارة الموظفين</title>
+
+    <!-- خط المراعي -->
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          referrerpolicy="no-referrer">
+
+    <!-- يمكن استخدام نفس ملف الستايل العام -->
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+
+    <style>
+        body {
+            background-color: #f3f5f7;
+        }
+
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background-color: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(15, 23, 42, 0.12);
+            border: 1px solid #e2e8f0;
+            max-width: 420px;
+            width: 100%;
+            padding: 22px 24px 24px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .login-header h1 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0b7285;
+            margin-bottom: 6px;
+        }
+
+        .login-header p {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .login-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #0ea5e9, #22c55e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            margin: 0 auto 10px;
+            font-size: 22px;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .login-form .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 13px;
+        }
+
+        .login-form label {
+            color: #374151;
+            font-weight: 600;
+        }
+
+        .login-form input {
+            padding: 8px 10px;
+            border-radius: 9px;
+            border: 1px solid #d1d5db;
+            font-size: 13px;
+            outline: none;
+            background-color: #f9fafb;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+
+        .login-form input:focus {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
+            background-color: #ffffff;
+        }
+
+        .login-btn {
+            margin-top: 8px;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #0ea5e9, #22c55e);
+            color: #ffffff;
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.35);
+            transition: background-color 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 36px rgba(16, 185, 129, 0.45);
+        }
+
+        .login-error {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #b91c1c;
+        }
+
+        .login-footer {
+            margin-top: 12px;
+            font-size: 11px;
+            color: #9ca3af;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <div class="login-header">
+            <div class="login-icon">
+                <i class="fa-solid fa-users-gear"></i>
+            </div>
+            <h1>نظام إدارة الموظفين</h1>
+            <p>يرجى تسجيل الدخول باستخدام حساب مستخدم مسجل في النظام.</p>
+        </div>
+
+        <form id="loginForm" class="login-form" autocomplete="off">
+            <div class="form-field">
+                <label for="login-username">اسم المستخدم</label>
+                <input type="text" id="login-username" autocomplete="off">
+            </div>
+
+            <div class="form-field">
+                <label for="login-password">كلمة المرور</label>
+                <input type="password" id="login-password" autocomplete="off">
+            </div>
+
+            <button type="submit" class="login-btn">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span>دخول</span>
+            </button>
+
+            <div id="login-error" class="login-error"></div>
+        </form>
+
+        <div class="login-footer">
+            * الدخول متاح فقط للمستخدمين المضافين من شاشة لوحة التحكم &raquo; المستفيدون (مستخدمو النظام).
+        </div>
+
+    </div>
+</div>
+
+<script src="assets/js/login.js"></script>
+</body>
+</html>

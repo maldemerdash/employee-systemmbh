@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>قائمة الموظفين - نظام إدارة الموظفين</title>
+
+    <!-- خط المراعي -->
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- أيقونات فيكتورية (Font Awesome) -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          referrerpolicy="no-referrer">
+
+    <!-- الستايل العام للنظام -->
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+
+    <!-- الستايل الخاص بقائمة الموظفين والـ Quick View -->
+    <link rel="stylesheet" href="assets/css/employees.css">
+</head>
+<body>
+
+    <div class="layout">
+
+        <!-- الشريط العلوي -->
+        <header class="topbar">
+            <!-- العناوين في اليمين -->
+            <div class="topbar-right">
+                <h1 class="system-title">نظام إدارة الموظفين</h1>
+                <span class="system-subtitle">قائمة الموظفين</span>
+            </div>
+
+            <!-- المستخدم + الحرف + أيقونة الخروج في اليسار -->
+            <div class="topbar-left">
+                <div class="user-info">
+                    <span class="user-name">محمد</span>
+                    <span class="user-role">مدير النظام</span>
+                </div>
+
+                <div class="user-avatar">
+                    <span>م</span>
+                </div>
+
+                <a href="login.html" class="top-logout" title="تسجيل الخروج">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- المنطقة الأساسية (سايدبار + محتوى) -->
+        <div class="main">
+
+            <!-- القائمة الجانبية -->
+            <aside class="sidebar">
+                <div class="sidebar-logo">
+                    <span class="sidebar-brand">القائمة الرئيسية</span>
+                </div>
+
+                <nav class="sidebar-menu">
+
+                    <!-- الصفحة الرئيسية -->
+                    <a href="home.html" class="menu-item">
+                        <span class="menu-icon"><i class="fa-solid fa-house"></i></span>
+                        <span class="menu-text">الصفحة الرئيسية</span>
+                    </a>
+
+                    <!-- الموظفون (مفعّل هنا) -->
+                    <div class="menu-group has-children">
+                        <div class="menu-item menu-parent active">
+                            <span class="menu-icon"><i class="fa-solid fa-users"></i></span>
+                            <span class="menu-text">الموظفون</span>
+                            <span class="menu-arrow"><i class="fa-solid fa-angle-left"></i></span>
+                        </div>
+                        <div class="submenu">
+                            <a href="employee-add.html" class="submenu-item">إضافة موظف جديد</a>
+                            <a href="employees.html" class="submenu-item">قائمة الموظفين</a>
+                            <a href="#" class="submenu-item">إجازات الموظفين</a>
+                            <a href="#" class="submenu-item">عهدة الموظفين</a>
+                        </div>
+                    </div>
+
+                    <!-- الحضور والانصراف -->
+                    <a href="#" class="menu-item">
+                        <span class="menu-icon"><i class="fa-regular fa-clock"></i></span>
+                        <span class="menu-text">الحضور والانصراف</span>
+                    </a>
+
+                    <!-- الرواتب -->
+                    <div class="menu-group has-children">
+                        <div class="menu-item menu-parent">
+                            <span class="menu-icon"><i class="fa-solid fa-money-check-dollar"></i></span>
+                            <span class="menu-text">الرواتب</span>
+                            <span class="menu-arrow"><i class="fa-solid fa-angle-left"></i></span>
+                        </div>
+                        <div class="submenu">
+                            <a href="#" class="submenu-item">مسير الرواتب</a>
+                            <a href="#" class="submenu-item">تحديث رواتب الموظفين</a>
+                            <a href="#" class="submenu-item">اعتماد الرواتب</a>
+                            <a href="#" class="submenu-item">سجل الرواتب</a>
+                        </div>
+                    </div>
+
+                    <!-- التقارير -->
+                    <a href="#" class="menu-item">
+                        <span class="menu-icon"><i class="fa-solid fa-chart-column"></i></span>
+                        <span class="menu-text">التقارير</span>
+                    </a>
+
+                    <!-- لوحة التحكم -->
+                    <a href="#" class="menu-item">
+                        <span class="menu-icon"><i class="fa-solid fa-sliders"></i></span>
+                        <span class="menu-text">لوحة التحكم</span>
+                    </a>
+
+                    <!-- الإعدادات -->
+                    <a href="#" class="menu-item">
+                        <span class="menu-icon"><i class="fa-solid fa-gear"></i></span>
+                        <span class="menu-text">الإعدادات</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- منطقة المحتوى -->
+            <main class="content">
+
+                <!-- رأس صفحة قائمة الموظفين -->
+                <section class="employees-header">
+                    <div class="employees-header-top">
+                        <div class="employees-title">
+                            <i class="fa-solid fa-users-gear"></i>
+                            <span>قائمة الموظفين</span>
+                        </div>
+
+                        <div class="employees-filters">
+                            <input type="text" id="searchInput" placeholder="بحث بالاسم أو رقم الموظف...">
+
+                            <select id="filterDepartment">
+                                <option value="">كل الأقسام</option>
+                                <option value="الموارد البشرية">الموارد البشرية</option>
+                                <option value="الشؤون المالية">الشؤون المالية</option>
+                                <option value="المبيعات">المبيعات</option>
+                                <option value="الدعم الفني">الدعم الفني</option>
+                            </select>
+
+                            <select id="filterStatus">
+                                <option value="">كل الحالات</option>
+                                <option value="على رأس العمل">على رأس العمل</option>
+                                <option value="متوقف عن العمل">متوقف عن العمل</option>
+                                <option value="إجازة">إجازة</option>
+                                <option value="تم إنهاء خدماته">تم إنهاء خدماته</option>
+                            </select>
+
+                            <select id="filterNationality">
+                                <option value="">كل الجنسيات</option>
+                                <option value="سعودي">سعودي</option>
+                                <option value="مصري">مصري</option>
+                                <option value="سوداني">سوداني</option>
+                                <option value="هندي">هندي</option>
+                                <option value="باكستاني">باكستاني</option>
+                            </select>
+                        </div>
+
+                        <a href="employee-add.html" class="btn-add-employee">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>إضافة موظف جديد</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- جدول الموظفين -->
+                <section class="employees-table-wrap">
+ <table class="employees-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>رقم الموظف</th>
+      <th>اسم الموظف</th>
+      <th>رقم الهوية</th>
+      <th>الإدارة</th>
+      <th>المسمى الوظيفي</th>
+      <th>الجوال</th>
+    </tr>
+  </thead>
+  <tbody id="employeesTableBody"></tbody>
+</table>
+
+<script src="assets/js/employees-list.js"></script>
+
+                </section>
+
+            </main>
+
+        </div>
+
+        <!-- نافذة العرض السريع (Quick View Modal) -->
+        <div class="modal-overlay" id="quickViewModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <div class="modal-title">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>عرض سريع للموظف</span>
+                    </div>
+                    <button type="button" class="modal-close" id="closeQuickView">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-avatar">
+                        <div class="modal-avatar-circle" id="qvAvatar">م</div>
+                        <div class="modal-avatar-name" id="qvNameTop">اسم الموظف</div>
+                    </div>
+
+                    <div class="modal-row">
+                        <div class="modal-label">رقم الموظف</div>
+                        <div class="modal-value" id="qvId">-</div>
+
+                        <div class="modal-label">الجنسية</div>
+                        <div class="modal-value" id="qvNationality">-</div>
+
+                        <div class="modal-label">القسم</div>
+                        <div class="modal-value" id="qvDepartment">-</div>
+
+                        <div class="modal-label">المسمى الوظيفي</div>
+                        <div class="modal-value" id="qvJob">-</div>
+
+                        <div class="modal-label">الجوال</div>
+                        <div class="modal-value" id="qvPhone">-</div>
+
+                        <div class="modal-label">الحالة</div>
+                        <div class="modal-value" id="qvStatus">-</div>
+
+                        <div class="modal-label">تاريخ التعيين</div>
+                        <div class="modal-value" id="qvHireDate">-</div>
+
+                        <div class="modal-label">نهاية الإقامة</div>
+                        <div class="modal-value" id="qvResidencyEnd">-</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    * هذه نافذة عرض سريعة، التفاصيل الكاملة ستكون في صفحة ملف الموظف لاحقاً.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- سكربت صفحة الموظفين -->
+    <script src="assets/js/employees.js"></script>
+</body>
+</html>
